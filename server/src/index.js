@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const sequelize = require('./config/database');
+const { sequelize } = require('./models');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -17,6 +17,9 @@ async function startServer() {
   try {
     await sequelize.authenticate();
     console.log('MySQL baglantisi basarili');
+
+    await sequelize.sync();
+    console.log('Tablolar senkronize edildi');
 
     app.listen(PORT, () => {
       console.log(`Sunucu http://localhost:${PORT} adresinde calisiyor`);
