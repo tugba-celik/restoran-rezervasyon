@@ -71,15 +71,15 @@ router.get('/:id', async (req, res) => {
     });
 
     if (!reservation) {
-      return res.status(404).json({ error: 'Rezervasyon bulunamadi' });
+      return res.status(404).json({ error: 'Rezervasyon bulunamadı' });
     }
     if (req.user.role !== 'admin' && reservation.user_id !== req.user.id) {
-      return res.status(403).json({ error: 'Bu rezervasyonu goruntuleme yetkiniz yok' });
+      return res.status(403).json({ error: 'Bu rezervasyonu görüntüleme yetkiniz yok' });
     }
 
     return res.status(200).json(reservation);
   } catch (error) {
-    return res.status(500).json({ error: 'Rezervasyon detayi alinamadi' });
+    return res.status(500).json({ error: 'Rezervasyon detayı alınamadı' });
   }
 });
 
@@ -87,10 +87,10 @@ router.get('/:id', async (req, res) => {
 router.post(
   '/',
   [
-    body('table_id').isInt({ min: 1 }).withMessage('Gecerli bir masa seciniz'),
-    body('reservation_date').isISO8601().withMessage('Gecerli bir tarih giriniz (YYYY-AA-GG)'),
+    body('table_id').isInt({ min: 1 }).withMessage('Geçerli bir masa seçiniz'),
+    body('reservation_date').isISO8601().withMessage('Geçerli bir tarih giriniz (YYYY-MM-DD)'),
     body('time_slot').trim().notEmpty().withMessage('Saat dilimi zorunludur'),
-    body('guest_count').isInt({ min: 1, max: 20 }).withMessage('Kisi sayisi en az 1 olmalidir')
+    body('guest_count').isInt({ min: 1, max: 20 }).withMessage('Kişi sayısı en az 1 olmalıdır')
   ],
   async (req, res) => {
     const errors = validationResult(req);
@@ -103,18 +103,18 @@ router.post(
 
       const table = await Table.findByPk(table_id);
       if (!table) {
-        return res.status(404).json({ error: 'Secilen masa bulunamadi' });
+        return res.status(404).json({ error: 'Seçilen masa bulunamadı' });
       }
       if (!table.is_active) {
-        return res.status(400).json({ error: 'Secilen masa su an aktif degil' });
+        return res.status(400).json({ error: 'Seçilen masa şu an aktif değil' });
       }
       if (guest_count > table.capacity) {
         return res.status(400).json({
-          error: `Kisi sayisi masa kapasitesini (${table.capacity}) asiyor`
+          error: `Kişi sayısı masa kapasitesini (${table.capacity}) aşıyor`
         });
       }
 
-      // Cakisma kontrolu
+      // Çakışma kontrolu
       const conflict = await Reservation.findOne({
         where: {
           table_id,
@@ -126,7 +126,7 @@ router.post(
 
       if (conflict) {
         return res.status(400).json({
-          error: 'Bu masa secilen tarih ve saatte dolu'
+          error: 'Bu masa seçilen tarih ve saatte dolu'
         });
       }
 
@@ -142,7 +142,7 @@ router.post(
 
       return res.status(201).json(reservation);
     } catch (error) {
-      return res.status(500).json({ error: 'Rezervasyon olusturulamadi' });
+      return res.status(500).json({ error: 'Rezervasyon oluşturulamadı' });
     }
   }
 );
@@ -166,10 +166,10 @@ router.put(
     try {
       const reservation = await Reservation.findByPk(req.params.id);
       if (!reservation) {
-        return res.status(404).json({ error: 'Rezervasyon bulunamadi' });
+        return res.status(404).json({ error: 'Rezervasyon bulunamadı' });
       }
       if (req.user.role !== 'admin' && reservation.user_id !== req.user.id) {
-        return res.status(403).json({ error: 'Bu rezervasyonu duzenleme yetkiniz yok' });
+        return res.status(403).json({ error: 'Bu rezervasyonu düzenleme yetkiniz yok' });
       }
 
       const nextTableId = req.body.table_id ?? reservation.table_id;
@@ -180,16 +180,16 @@ router.put(
 
       // Sadece admin onaylayabilir (confirmed)
       if (req.user.role !== 'admin' && req.body.status === 'confirmed') {
-        return res.status(403).json({ error: 'Rezervasyon onaylama yetkisi sadece yoneticidedir' });
+        return res.status(403).json({ error: 'Rezervasyon onaylama yetkisi sadece yöneticidedir' });
       }
 
       const table = await Table.findByPk(nextTableId);
       if (!table) {
-        return res.status(404).json({ error: 'Secilen masa bulunamadi' });
+        return res.status(404).json({ error: 'Seçilen masa bulunamadı' });
       }
       if (nextGuests > table.capacity) {
         return res.status(400).json({
-          error: `Kisi sayisi masa kapasitesini (${table.capacity}) asiyor`
+          error: `Kişi sayısı masa kapasitesini (${table.capacity}) aşıyor`
         });
       }
 
@@ -205,7 +205,7 @@ router.put(
         });
 
         if (conflict) {
-          return res.status(400).json({ error: 'Bu masa secilen tarih ve saatte dolu' });
+          return res.status(400).json({ error: 'Bu masa seçilen tarih ve saatte dolu' });
         }
       }
 
@@ -220,7 +220,7 @@ router.put(
 
       return res.status(200).json(reservation);
     } catch (error) {
-      return res.status(500).json({ error: 'Rezervasyon guncellenemedi' });
+      return res.status(500).json({ error: 'Rezervasyon güncellenemedi' });
     }
   }
 );
@@ -230,7 +230,7 @@ router.delete('/:id', async (req, res) => {
   try {
     const reservation = await Reservation.findByPk(req.params.id);
     if (!reservation) {
-      return res.status(404).json({ error: 'Rezervasyon bulunamadi' });
+      return res.status(404).json({ error: 'Rezervasyon bulunamadı' });
     }
     if (req.user.role !== 'admin' && reservation.user_id !== req.user.id) {
       return res.status(403).json({ error: 'Bu rezervasyonu silme yetkiniz yok' });

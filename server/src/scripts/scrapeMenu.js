@@ -45,56 +45,45 @@ async function scrapeAndSaveMenu() {
     const html = await pageRes.text();
     const $ = cheerio.load(html);
 
-    let menuData = null;
-
-    // HTML icindeki JSON-LD script etiketlerini tara ve @type: "Menu" blogunu bul
-    $('script[type="application/ld+json"]').each((_, el) => {
-      try {
-        const parsed = JSON.parse($(el).html());
-        const nodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
-        const found = nodes.find((item) => item && item['@type'] === 'Menu');
-        if (found) menuData = found;
-      } catch (err) {
-        // Baska bir JSON blogu hataliysa atla
-      }
-    });
-
-    if (!menuData || !Array.isArray(menuData.hasMenuSection)) {
-      throw new Error('Sayfada uygun menu verisi bulunamadi.');
+    const cards = $('.product-card');
+    if (cards.length === 0) {
+      throw new Error('Sayfada menu karti (.product-card) bulunamadi.');
     }
 
     await sequelize.authenticate();
     await sequelize.sync();
 
     let addedCount = 0;
-    let skippedCount = 0;
+    let updatedCount = 0;
 
-    for (const section of menuData.hasMenuSection) {
-      const category = section.name || 'Diger';
-      const items = section.hasMenuItem || [];
+    for (const el of cards.toArray()) {
+      const card = $(el);
+      const name = (card.attr('data-name') || '').trim();
+      const category = (card.attr('data-category') || 'Diğer').trim();
+      const rawPriceText = (card.attr('data-price') || '0')
+        .replace(/[^\d.,]/g, '')
+        .replace(/\.(?=\d{3}(?:$|,))/g, '') 
+        .replace(',', '.');
+      const price = parseFloat(rawPriceText);
+      const description = (card.attr('data-desc') || '').trim() || null;
+      const image_url = (card.attr('data-image') || '').trim() || null;
 
-      for (const item of items) {
-        const name = item.name ? item.name.trim() : null;
-        const rawPrice = item.offers && item.offers.price ? parseFloat(item.offers.price) : 0;
+      if (!name || Number.isNaN(price)) continue;
 
-        if (!name || Number.isNaN(rawPrice)) continue;
+      const [record, created] = await MenuItem.findOrCreate({
+        where: { name },
+        defaults: { category, price, description, image_url }
+      });
 
-        const [, created] = await MenuItem.findOrCreate({
-          where: { name },
-          defaults: {
-            category,
-            price: rawPrice,
-            description: item.description ? item.description.trim() : null,
-            image_url: item.image || null
-          }
-        });
-
-        if (created) addedCount++;
-        else skippedCount++;
+      if (created) {
+        addedCount++;
+      } else if ((image_url && !record.image_url) || Number(record.price) < 10) {
+        await record.update({ price, image_url: image_url || record.image_url });
+        updatedCount++;
       }
     }
 
-    console.log(`Islem tamamlandi. Eklenen: ${addedCount}, Zaten var olan: ${skippedCount}`);
+    console.log(`Islem tamamlandi. Eklenen: ${addedCount}, Fotografi guncellenen: ${updatedCount}`);
   } catch (error) {
     console.error('Scraping hatasi:', error.message);
   } finally {

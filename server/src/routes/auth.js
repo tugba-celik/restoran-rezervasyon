@@ -54,8 +54,8 @@ router.post(
 router.post(
   '/login',
   [
-    body('email').isEmail().withMessage('Gecerli bir e-posta giriniz').normalizeEmail(),
-    body('password').notEmpty().withMessage('Sifre zorunludur')
+    body('email').isEmail().withMessage('Geçerli bir e-posta giriniz').normalizeEmail(),
+    body('password').notEmpty().withMessage('Şifre zorunludur')
   ],
   async (req, res) => {
     const errors = validationResult(req);
@@ -68,12 +68,12 @@ router.post(
 
       const user = await User.findOne({ where: { email } });
       if (!user) {
-        return res.status(401).json({ error: 'E-posta veya sifre hatali' });
+        return res.status(401).json({ error: 'E-posta veya şifre hatalı' });
       }
 
       const isMatch = await bcrypt.compare(password, user.password);
       if (!isMatch) {
-        return res.status(401).json({ error: 'E-posta veya sifre hatali' });
+        return res.status(401).json({ error: 'E-posta veya şifre hatalı' });
       }
 
       const token = jwt.sign(
@@ -92,7 +92,7 @@ router.post(
         }
       });
     } catch (error) {
-      return res.status(500).json({ error: 'Giris sirasinda hata olustu' });
+      return res.status(500).json({ error: 'Giriş sırasında hata oluştu' });
     }
   }
 );
@@ -104,11 +104,11 @@ router.get('/me', authenticate, async (req, res) => {
       attributes: ['id', 'name', 'email', 'role']
     });
     if (!user) {
-      return res.status(404).json({ error: 'Kullanici bulunamadi' });
+      return res.status(404).json({ error: 'Kullanıcı bulunamadı' });
     }
     return res.status(200).json(user);
   } catch (error) {
-    return res.status(500).json({ error: 'Kullanici bilgisi alinamadi' });
+    return res.status(500).json({ error: 'Kullanıcı bilgisi alınamadı' });
   }
 });
 

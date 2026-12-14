@@ -16,7 +16,7 @@ router.get('/categories', async (req, res) => {
     });
     return res.status(200).json(items.map((i) => i.category));
   } catch (error) {
-    return res.status(500).json({ error: 'Kategoriler alinamadi' });
+    return res.status(500).json({ error: 'Kategoriler alınamadı' });
   }
 });
 
@@ -50,7 +50,7 @@ router.get('/', async (req, res) => {
       totalPages: Math.ceil(count / limitNum)
     });
   } catch (error) {
-    return res.status(500).json({ error: 'Menu listelenemedi' });
+    return res.status(500).json({ error: 'Menü listelenemedi' });
   }
 });
 
@@ -59,11 +59,11 @@ router.get('/:id', async (req, res) => {
   try {
     const item = await MenuItem.findByPk(req.params.id);
     if (!item) {
-      return res.status(404).json({ error: 'Menu ogesi bulunamadi' });
+      return res.status(404).json({ error: 'Menü öğesi bulunamadı' });
     }
     return res.status(200).json(item);
   } catch (error) {
-    return res.status(500).json({ error: 'Menu ogesi alinamadi' });
+    return res.status(500).json({ error: 'Menü öğesi alınamadı' });
   }
 });
 
@@ -73,9 +73,9 @@ router.post(
   authenticate,
   requireAdmin,
   [
-    body('name').trim().notEmpty().withMessage('Yemek adi zorunludur'),
+    body('name').trim().notEmpty().withMessage('Yemek adı zorunludur'),
     body('category').trim().notEmpty().withMessage('Kategori zorunludur'),
-    body('price').isFloat({ min: 0 }).withMessage('Fiyat gecerli bir sayi olmalidir')
+    body('price').isFloat({ min: 0 }).withMessage('Fiyat geçerli bir sayı olmalıdır')
   ],
   async (req, res) => {
     const errors = validationResult(req);
@@ -94,12 +94,12 @@ router.post(
       });
       return res.status(201).json(item);
     } catch (error) {
-      return res.status(500).json({ error: 'Menu ogesi eklenemedi' });
+      return res.status(500).json({ error: 'Menü öğesi eklenemedi' });
     }
   }
 );
 
-// PUT /api/menu/:id - Menu ogesi guncelle (Sadece admin)
+// PUT /api/menu/:id - Menü öğesi güncelle (Sadece admin)
 router.put(
   '/:id',
   authenticate,
@@ -118,7 +118,7 @@ router.put(
     try {
       const item = await MenuItem.findByPk(req.params.id);
       if (!item) {
-        return res.status(404).json({ error: 'Menu ogesi bulunamadi' });
+        return res.status(404).json({ error: 'Menü öğesi bulunamadı' });
       }
 
       const { name, category, price, description, image_url } = req.body;
@@ -132,22 +132,22 @@ router.put(
 
       return res.status(200).json(item);
     } catch (error) {
-      return res.status(500).json({ error: 'Menu ogesi guncellenemedi' });
+      return res.status(500).json({ error: 'Menü öğesi güncellenemedi' });
     }
   }
 );
 
-// DELETE /api/menu/:id - Menu ogesi sil (Sadece admin)
+// DELETE /api/menu/:id - Menü öğesi sil (Sadece admin)
 router.delete('/:id', authenticate, requireAdmin, async (req, res) => {
   try {
     const item = await MenuItem.findByPk(req.params.id);
     if (!item) {
-      return res.status(404).json({ error: 'Menu ogesi bulunamadi' });
+      return res.status(404).json({ error: 'Menü öğesi bulunamadı' });
     }
     await item.destroy();
     return res.status(204).send();
   } catch (error) {
-    return res.status(500).json({ error: 'Menu ogesi silinemedi' });
+    return res.status(500).json({ error: 'Menü öğesi silinemedi' });
   }
 });
 

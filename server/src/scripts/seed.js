@@ -12,18 +12,18 @@ async function seedDatabase() {
     const customerPassword = await bcrypt.hash('musteri123', 10);
 
     await User.findOrCreate({
-      where: { email: 'admin@restoran.com' },
+      where: { email: 'admin@hayatlokantasi.com' },
       defaults: {
-        name: 'Restoran Yoneticisi',
+        name: 'Restoran Yöneticisi',
         password: adminPassword,
         role: 'admin'
       }
     });
 
     await User.findOrCreate({
-      where: { email: 'musteri@restoran.com' },
+      where: { email: 'musteri@hayatlokantasi.com' },
       defaults: {
-        name: 'Ornek Musteri',
+        name: 'Örnek Müşteri',
         password: customerPassword,
         role: 'customer'
       }
@@ -31,14 +31,14 @@ async function seedDatabase() {
 
     // 2. Ornek Masalar
     const sampleTables = [
-      { table_number: 'M1', capacity: 2, location: 'Ic Mekan' },
-      { table_number: 'M2', capacity: 2, location: 'Ic Mekan' },
-      { table_number: 'M3', capacity: 4, location: 'Ic Mekan' },
-      { table_number: 'M4', capacity: 4, location: 'Pencere Kenari' },
-      { table_number: 'M5', capacity: 6, location: 'Ic Mekan' },
-      { table_number: 'M6', capacity: 4, location: 'Teras' },
-      { table_number: 'M7', capacity: 6, location: 'Teras' },
-      { table_number: 'M8', capacity: 8, location: 'Bahce' }
+      { table_number: '1', capacity: 2, location: 'İç Mekan' },
+      { table_number: '2', capacity: 2, location: 'İç Mekan' },
+      { table_number: '3', capacity: 4, location: 'İç Mekan' },
+      { table_number: '4', capacity: 4, location: 'Pencere Kenari' },
+      { table_number: '5', capacity: 6, location: 'İç Mekan' },
+      { table_number: '6', capacity: 4, location: 'Teras' },
+      { table_number: '7', capacity: 6, location: 'Teras' },
+      { table_number: '8', capacity: 8, location: 'Bahçe' }
     ];
 
     for (const t of sampleTables) {
