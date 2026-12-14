@@ -4,6 +4,8 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
+import MenuPage from './pages/MenuPage';
+import TablesPage from './pages/TablesPage';
 
 export default function App() {
   return (
@@ -26,8 +28,8 @@ export default function App() {
                   </ProtectedRoute>
                 }
               />
-              <Route path="/menu" element={<section className="card"><h1>Menü</h1></section>} />
-              <Route path="/tables" element={<section className="card"><h1>Masalar</h1></section>} />
+              <Route path="/menu" element={<MenuPage />} />
+              <Route path="/tables" element={<TablesPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
