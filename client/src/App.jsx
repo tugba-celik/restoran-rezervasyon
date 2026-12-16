@@ -6,6 +6,9 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import MenuPage from './pages/MenuPage';
 import TablesPage from './pages/TablesPage';
+import ReservationsPage from './pages/ReservationsPage';
+import ReservationDetailPage from './pages/ReservationDetailPage';
+import ReservationFormPage from './pages/ReservationFormPage';
 
 export default function App() {
   return (
@@ -22,9 +25,31 @@ export default function App() {
                 path="/reservations"
                 element={
                   <ProtectedRoute>
-                    <section className="card">
-                      <h1>Rezervasyonlar</h1>
-                    </section>
+                    <ReservationsPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/reservations/new"
+                element={
+                  <ProtectedRoute>
+                    <ReservationFormPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/reservations/:id"
+                element={
+                  <ProtectedRoute>
+                    <ReservationDetailPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/reservations/:id/edit"
+                element={
+                  <ProtectedRoute>
+                    <ReservationFormPage />
                   </ProtectedRoute>
                 }
               />
