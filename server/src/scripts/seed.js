@@ -47,13 +47,18 @@ async function seedDatabase() {
       { table_number: '14', capacity: 2, location: 'İç Mekan' },
       { table_number: '15', capacity: 6, location: 'Teras' },
       { table_number: '16', capacity: 6, location: 'Teras' },
-      { table_number: '17', capacity: 6, location: 'Bahçe' },
+      { table_number: '17', capacity: 2, location: 'Bahçe' },
       { table_number: '18', capacity: 8, location: 'İç Mekan' },
       { table_number: '19', capacity: 8, location: 'Teras' },
       { table_number: '20', capacity: 8, location: 'Bahçe' },
       { table_number: '21', capacity: 10, location: 'İç Mekan' },
       { table_number: '22', capacity: 6, location: 'İç Mekan' },
       { table_number: '23', capacity: 10, location: 'İç Mekan' },
+      { table_number: '24', capacity: 10, location: 'Pencere Kenarı' },
+      { table_number: '25', capacity: 2, location: 'İç Mekan' },
+      { table_number: '26', capacity: 8, location: 'İç Mekan' },
+      { table_number: '27', capacity: 8, location: 'Bahçe' },
+      { table_number: '28', capacity: 6, location: 'Bahçe' },
     ];
 
     for (const t of sampleTables) {
