@@ -276,182 +276,528 @@ th {
   margin-bottom: 0.75rem;
 }
 
-.plan-wrapper {
-  background: #f5f1ea;
-  border: 2px solid #8c7b6b;
-  border-radius: 10px;
-  padding: 0.9rem;
+.plan-top-bar {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.plan-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.78rem;
+  color: #5c4b3f;
+  font-weight: 500;
+}
+
+.plan-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #8c725c;
+}
+
+.dot-available {
+  background: #fdf9f3;
+}
+
+.dot-selected {
+  background: #731818;
+  border-color: #4f0e0e;
+}
+
+.dot-occupied {
+  background: #f0cfd3;
+  border-color: #c9858d;
+}
+
+.plan-wrapper {
+  background: #f5efe6;
+  border: 2px solid #4a2e22;
+  border-radius: 8px;
+  padding: 0.85rem;
+  box-shadow: 0 10px 26px rgba(45, 25, 18, 0.08);
+  display: grid;
+  grid-template-columns: 36px 1fr 175px;
+  grid-template-areas:
+    "kitchen window-wall terrace"
+    "kitchen window      terrace"
+    "kitchen indoor      terrace"
+    "garden  garden      garden";
+  gap: 0.7rem;
+}
+
+.plan-kitchen {
+  grid-area: kitchen;
+  background: repeating-linear-gradient(
+    90deg,
+    #3d241b 0px,
+    #3d241b 6px,
+    #44291f 6px,
+    #44291f 12px
+  );
+  color: #e8cb92;
+  border-radius: 5px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+}
+
+.plan-kitchen span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 .plan-window-wall {
+  grid-area: window-wall;
   text-align: center;
-  font-size: 0.72rem;
-  letter-spacing: 2px;
+  font-size: 0.68rem;
+  letter-spacing: 2.5px;
   font-weight: 700;
-  color: #3a6b88;
-  background: #d9ecf5;
-  border-bottom: 3px solid #6ba6c9;
-  padding: 0.25rem;
-  border-radius: 4px;
+  color: #4b6575;
+  background: linear-gradient(180deg, #edf4f7 0%, #dfecf2 100%);
+  border-top: 2px solid #8aa8b8;
+  border-bottom: 3px double #6d8fa3;
+  padding: 0.28rem;
+  border-radius: 3px;
 }
 
 .plan-zone {
-  border-radius: 8px;
-  padding: 0.65rem;
+  border-radius: 6px;
+  padding: 0.75rem 0.8rem;
   position: relative;
 }
 
 .zone-window {
-  background: #eef6fa;
-  border: 1px dashed #8db9d1;
+  grid-area: window;
+  background: #faf6f0;
+  border: 1px solid #d8cdc0;
 }
 
-.plan-middle {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 0.75rem;
+.zone-window-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.45rem 0.2rem;
+  flex-wrap: wrap;
 }
 
 .zone-indoor {
-  background: #fffdf9;
-  border: 1px solid #d6cfc7;
+  grid-area: indoor;
+  background-color: #f0e7dc;
+  background-image:
+    linear-gradient(rgba(130, 105, 85, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 105, 85, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1.5px solid #bba996;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: 0.75rem;
+}
+
+.indoor-columns {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem;
+  padding: 0.35rem 0.15rem;
+  flex: 1;
+}
+
+.indoor-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3.4rem;
+}
+
+.indoor-col-left {
+  align-items: flex-start;
+}
+
+.indoor-col-center {
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 1.15rem;
+}
+
+.indoor-col-right {
+  align-items: flex-end;
+}
+
+.indoor-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.indoor-col-right .indoor-group {
+  align-items: flex-end;
+}
+
+.plan-door {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 15px;
+  height: 30px;
+  background: #f5efe6;
+  border-top: 2px solid #4a2e22;
+  border-bottom: 2px solid #4a2e22;
+  z-index: 2;
+}
+
+.plan-door::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border: 1.5px dashed rgba(92, 62, 46, 0.45);
+  pointer-events: none;
+}
+
+.door-left {
+  left: -13px;
+}
+
+.door-left::after {
+  left: 13px;
+  border-left: none;
+  border-bottom: none;
+  border-radius: 0 100% 0 0;
+}
+
+.door-right {
+  right: -13px;
+}
+
+.door-right::after {
+  right: 13px;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 100% 0 0 0;
 }
 
 .zone-terrace {
-  background: #f3e6d3;
-  border: 1px dashed #b99362;
+  grid-area: terrace;
+  background-color: #ebe0d0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 14px,
+    rgba(110, 82, 55, 0.08) 14px,
+    rgba(110, 82, 55, 0.08) 15px
+  );
+  border: 1px solid #c9b79f;
+  display: flex;
+  flex-direction: column;
+}
+
+.zone-terrace-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.1rem;
+  padding: 0.45rem 0.15rem;
 }
 
 .zone-garden {
-  background: #e9f3e6;
-  border: 1px dashed #6b9e62;
+  grid-area: garden;
+  background-color: #e6ece2;
+  background-image: radial-gradient(rgba(82, 110, 74, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+  border: 1px solid #b5c7ad;
+  overflow: hidden;
 }
 
-.zone-header {
+.zone-garden::before,
+.zone-garden::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(98, 134, 88, 0.22);
+  border: 1.5px dashed rgba(74, 108, 66, 0.35);
+  pointer-events: none;
+}
+
+.zone-garden::before {
+  width: 34px;
+  height: 34px;
+  top: 8px;
+  right: 12px;
+}
+
+.zone-garden::after {
+  width: 24px;
+  height: 24px;
+  top: 14px;
+  left: 44%;
+}
+
+.zone-garden-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.4rem;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.45rem 0.55rem;
+  flex-wrap: wrap;
+}
+
+.garden-left-group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.garden-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-left: auto;
 }
 
 .zone-tag {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  color: #5a4a3c;
+  letter-spacing: 1.8px;
+  color: #6b5849;
   text-transform: uppercase;
-  margin-bottom: 0.4rem;
-}
-
-.plan-landmark {
-  font-size: 0.72rem;
-  background: #4a372d;
-  color: #f4c983;
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
-  font-weight: 600;
+  margin-bottom: 0.35rem;
 }
 
 .plan-entrance {
   text-align: center;
-  font-size: 0.7rem;
-  letter-spacing: 1.5px;
+  font-size: 0.68rem;
+  letter-spacing: 3px;
   font-weight: 700;
-  color: #555;
-  border-top: 2px dashed #999;
-  padding-top: 0.3rem;
-}
-
-.zone-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-}
-
-.zone-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  justify-content: center;
-}
-
-.zone-col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  align-items: center;
+  color: #5c4b3f;
+  border-top: 1.5px dashed #9e8b7a;
+  padding-top: 0.35rem;
 }
 
 .plan-table {
+  position: relative;
+  overflow: visible;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 2px solid #8c7b6b;
-  background: #fff;
-  color: #222;
+  border: 1.5px solid #9c826b;
+  background: linear-gradient(145deg, #fffdf9 0%, #f3eadf 100%);
+  color: #2c2019;
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.15s ease;
+  box-shadow:
+    0 3px 6px rgba(58, 36, 24, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
-.table-sm {
-  width: 62px;
+.plan-table strong {
+  font-size: 0.84rem;
+  line-height: 1.15;
+}
+
+.plan-table span:not(.chair-row):not(.chair-col) {
+  font-size: 0.68rem;
+  color: #6e5a4b;
+}
+
+.chair-row,
+.chair-col {
+  position: absolute;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  pointer-events: none;
+}
+
+.chair-row {
+  left: 14%;
+  right: 14%;
+  height: 5px;
+}
+
+.chair-top {
+  top: -7px;
+}
+
+.chair-bottom {
+  bottom: -7px;
+}
+
+.chair-row i {
+  display: block;
+  width: 12px;
+  height: 5px;
+  border-radius: 3px;
+  background: #a48a73;
+  box-shadow: 0 1px 2px rgba(45, 25, 18, 0.2);
+}
+
+.chair-col {
+  top: 12%;
+  bottom: 12%;
+  width: 5px;
+  flex-direction: column;
+}
+
+.chair-left {
+  left: -7px;
+}
+
+.chair-right {
+  right: -7px;
+}
+
+.chair-col i {
+  display: block;
+  width: 5px;
+  height: 12px;
+  border-radius: 3px;
+  background: #a48a73;
+  box-shadow: 0 1px 2px rgba(45, 25, 18, 0.2);
+}
+
+.table-xsm {
+  width: 54px;
   height: 54px;
   border-radius: 50%;
 }
 
+.table-sm {
+  width: 66px;
+  height: 54px;
+  border-radius: 45%;
+}
+
 .table-md {
-  width: 78px;
-  height: 56px;
+  width: 82px;
+  height: 54px;
   border-radius: 8px;
 }
 
 .table-lg {
-  width: 112px;
-  height: 58px;
+  width: 104px;
+  height: 54px;
   border-radius: 10px;
 }
 
-.plan-table span {
-  font-size: 0.72rem;
-  opacity: 0.8;
+.table-xl {
+  width: 132px;
+  height: 54px;
+  border-radius: 5px;
+}
+
+.table-vertical {
+  width: 56px;
+  height: 92px;
+  border-radius: 10px;
+}
+
+.table-vertical-md {
+  width: 54px;
+  height: 78px;
+  border-radius: 8px;
 }
 
 .plan-table:hover {
-  border-color: #8c3b2b;
-  transform: translateY(-1px);
+  border-color: #731818;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(58, 36, 24, 0.18);
 }
 
 .plan-table.selected {
-  background: #8c3b2b;
-  border-color: #5c1f14;
+  background: linear-gradient(145deg, #872121 0%, #5c0f0f 100%);
+  border-color: #4a0c0c;
   color: #fff;
+  box-shadow:
+    0 0 0 3px rgba(135, 33, 33, 0.22),
+    0 5px 12px rgba(92, 15, 15, 0.28);
 }
 
-@media (max-width: 768px) {
-  .plan-middle {
-    grid-template-columns: 1fr;
-  }
+.plan-table.selected span:not(.chair-row):not(.chair-col) {
+  color: #f3d7d7;
+}
+
+.plan-table.selected .chair-row i,
+.plan-table.selected .chair-col i {
+  background: #731818;
 }
 
 .plan-table.occupied {
-  background: #f8d7da;
-  border-color: #d9888f;
+  background: #f5dde0;
+  border-color: #d4969d;
   color: #842029;
   cursor: not-allowed;
-  opacity: 0.75;
+  box-shadow: none;
+  opacity: 0.8;
+}
+
+.plan-table.occupied span:not(.chair-row):not(.chair-col) {
+  color: #842029;
+}
+
+.plan-table.occupied .chair-row i,
+.plan-table.occupied .chair-col i {
+  background: #d4969d;
 }
 
 .plan-table.occupied:hover {
   transform: none;
-  border-color: #d9888f;
+  border-color: #d4969d;
+  box-shadow: none;
+}
+
+@media (max-width: 768px) {
+  .plan-wrapper {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "kitchen"
+      "window-wall"
+      "window"
+      "indoor"
+      "terrace"
+      "garden";
+  }
+
+  .plan-kitchen {
+    padding: 0.35rem;
+  }
+
+  .plan-kitchen span {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .plan-door {
+    display: none;
+  }
+
+  .zone-terrace-col {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 }

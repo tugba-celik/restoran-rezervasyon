@@ -105,7 +105,7 @@ export default function ReservationFormPage() {
   const selectedTable = tables.find((t) => String(t.id) === String(form.table_id));
 
   return (
-    <section className="card" style={{ maxWidth: '680px', margin: '0 auto' }}>
+    <section className="card" style={{ maxWidth: '860px', margin: '0 auto' }}>
       <h1 style={{ marginBottom: '1rem' }}>
         {isEdit ? 'Rezervasyonu Düzenle' : 'Yeni Rezervasyon Oluştur'}
       </h1>
@@ -139,63 +139,142 @@ export default function ReservationFormPage() {
         </div>
 
         <div className="form-group">
-          <label>Masa Seçimi (Restoran Krokisi)</label>
+          <div className="plan-top-bar">
+            <label style={{ marginBottom: 0 }}>Masa Seçimi (Restoran Krokisi)</label>
+            <div className="plan-legend">
+              <span><i className="legend-dot dot-available" />Müsait</span>
+              <span><i className="legend-dot dot-selected" />Seçili</span>
+              <span><i className="legend-dot dot-occupied" />Dolu</span>
+            </div>
+          </div>
+
           {(() => {
-            const sorted = [...tables].sort(
-              (a, b) => Number(a.table_number) - Number(b.table_number)
-            );
-            const renderTable = (t) => {
+            const byNumbers = (nums) =>
+              nums
+                .map((n) => tables.find((t) => String(t.table_number) === String(n)))
+                .filter(Boolean);
+
+            const renderChairs = (capacity, isVertical) => {
+              const perSide = capacity <= 2 ? 1 : Math.min(Math.floor(capacity / 2), 5);
+              const dots = Array.from({ length: perSide }, (_, idx) => <i key={idx} />);
+              if (isVertical) {
+                return (
+                  <>
+                    <span className="chair-col chair-left">{dots}</span>
+                    <span className="chair-col chair-right">{dots}</span>
+                  </>
+                );
+              }
+              return (
+                <>
+                  <span className="chair-row chair-top">{dots}</span>
+                  <span className="chair-row chair-bottom">{dots}</span>
+                </>
+              );
+            };
+
+            const renderTable = (t, extraClass = '') => {
               const isOccupied = occupiedIds.includes(t.id);
               const isSelected = String(form.table_id) === String(t.id);
-              const sizeClass = t.capacity >= 6 ? 'table-lg' : t.capacity <= 2 ? 'table-sm' : 'table-md';
+              const isVertical = extraClass.includes('table-vertical');
+              const sizeClass =
+                t.capacity >= 10
+                  ? 'table-xl'
+                  : t.capacity >= 8
+                    ? 'table-lg'
+                    : t.capacity >= 6
+                      ? 'table-md'
+                      : t.capacity <= 2
+                        ? 'table-xsm'
+                        : 'table-sm';
+
               return (
                 <button
                   key={t.id}
                   type="button"
                   disabled={isOccupied}
-                  className={`plan-table ${sizeClass} ${isSelected ? 'selected' : ''} ${isOccupied ? 'occupied' : ''}`}
-                  onClick={() => setForm({ ...form, table_id: t.id })}
+                  className={`plan-table ${sizeClass} ${extraClass} ${isSelected ? 'selected' : ''} ${isOccupied ? 'occupied' : ''}`}
+                  onClick={() =>
+                    setForm((prev) => ({
+                      ...prev,
+                      table_id: String(prev.table_id) === String(t.id) ? '' : t.id
+                    }))
+                  }
                 >
+                  {renderChairs(t.capacity, isVertical)}
                   <strong>M{t.table_number}</strong>
                   <span>{isOccupied ? 'Dolu' : `${t.capacity} kişi`}</span>
                 </button>
               );
             };
 
+            const gardenLeft = tables.find((t) => String(t.table_number) === '20');
+            const gardenLeftSecond = tables.find((t) => String(t.table_number) === '28');
+
             return (
               <div className="plan-wrapper">
+                <div className="plan-kitchen">
+                  <span>MUTFAK</span>
+                </div>
+
                 <div className="plan-window-wall">PENCERE CEPHESİ</div>
+
                 <div className="plan-zone zone-window">
                   <span className="zone-tag">Pencere Kenarı</span>
-                  <div className="zone-row">
-                    {sorted.filter((t) => t.location === 'Pencere Kenarı').map(renderTable)}
+                  <div className="zone-window-row">
+                    {byNumbers(['7', '3', '24', '4', '8']).map((t) => renderTable(t))}
                   </div>
                 </div>
 
-                <div className="plan-middle">
-                  <div className="plan-zone zone-indoor">
-                    <div className="zone-header">
-                      <span className="zone-tag">İç Mekan</span>
-                      <span className="plan-landmark">Mutfak &amp; Bar</span>
+                <div className="plan-zone zone-indoor">
+                  <span className="zone-tag">İç Mekan</span>
+
+                  <div className="indoor-columns">
+                    <div className="indoor-col indoor-col-left">
+                      <div className="indoor-group">
+                        {byNumbers(['18', '26']).map((t) => renderTable(t))}
+                      </div>
+                      <div className="indoor-group">
+                        {byNumbers(['21', '23']).map((t) => renderTable(t))}
+                      </div>
                     </div>
-                    <div className="zone-grid">
-                      {sorted.filter((t) => t.location === 'İç Mekan').map(renderTable)}
+
+                    <div className="indoor-col indoor-col-center">
+                      {byNumbers(['1', '2', '14', '25']).map((t) => renderTable(t))}
                     </div>
-                    <div className="plan-entrance">GİRİŞ KAPISI</div>
+
+                    <div className="indoor-col indoor-col-right">
+                      <div className="indoor-group">
+                        {byNumbers(['13', '22']).map((t) => renderTable(t))}
+                      </div>
+                      <div className="indoor-group">
+                        {byNumbers(['5', '6']).map((t) => renderTable(t))}
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="plan-zone zone-terrace">
-                    <span className="zone-tag">Teras</span>
-                    <div className="zone-col">
-                      {sorted.filter((t) => t.location === 'Teras').map(renderTable)}
-                    </div>
+                  <div className="plan-entrance">GİRİŞ</div>
+                  <div className="plan-door door-left" title="Mutfak Geçişi" />
+                  <div className="plan-door door-right" title="Teras Geçişi" />
+                </div>
+
+                <div className="plan-zone zone-terrace">
+                  <span className="zone-tag">Teras</span>
+                  <div className="zone-terrace-col">
+                    {byNumbers(['9', '10', '15', '16', '19']).map((t) => renderTable(t))}
                   </div>
                 </div>
 
                 <div className="plan-zone zone-garden">
                   <span className="zone-tag">Bahçe</span>
-                  <div className="zone-row">
-                    {sorted.filter((t) => t.location === 'Bahçe').map(renderTable)}
+                  <div className="zone-garden-row">
+                    <div className="garden-left-group">
+                      {gardenLeft && renderTable(gardenLeft, 'table-vertical')}
+                      {gardenLeftSecond && renderTable(gardenLeftSecond, 'table-vertical-md')}
+                    </div>
+                    <div className="garden-right">
+                      {byNumbers(['11', '17', '12', '27']).map((t) => renderTable(t))}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -203,13 +282,14 @@ export default function ReservationFormPage() {
           })()}
         </div>
 
+
         <div className="form-group">
           <label htmlFor="guest_count">Kişi Sayısı</label>
           <input
             id="guest_count"
             type="number"
             min="1"
-            max={selectedTable ? selectedTable.capacity : 8}
+            max={selectedTable ? selectedTable.capacity : 10}
             placeholder="Kişi sayısı girin"
             value={form.guest_count}
             onChange={(e) => setForm({ ...form, guest_count: e.target.value })}
