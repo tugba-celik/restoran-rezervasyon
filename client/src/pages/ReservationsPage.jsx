@@ -75,8 +75,13 @@ export default function ReservationsPage() {
     <section>
       <div className="page-header">
         <h1>Rezervasyonlar</h1>
-        <Link to="/reservations/new" className="btn">Yeni Rezervasyon</Link>
       </div>
+      <div className="new-reservation-bar">
+        <Link to="/reservations/new" className="btn-new-reservation">
+          + Yeni Rezervasyon Oluştur
+        </Link>
+      </div>
+
 
       {error && <div className="alert-error">{error}</div>}
 

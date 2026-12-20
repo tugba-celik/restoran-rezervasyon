@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
@@ -12,30 +12,37 @@ export default function Navbar() {
 
   return (
     <header className="site-header">
-      <nav className="nav-container" aria-label="Ana Menu">
+      <div className="nav-container">
         <Link to="/" className="brand">Hayat Lokantası</Link>
-        <div className="nav-links">
-          <Link to="/menu">Menü</Link>
-          <Link to="/tables">Masalar</Link>
+
+        <nav className="nav-links" aria-label="Ana menü">
+          <NavLink to="/" end>Ana Sayfa</NavLink>
+          <NavLink to="/menu">Menü</NavLink>
+          <NavLink to="/sefin-onerisi">Şefin Tavsiyesi</NavLink>
+
+          {user && <NavLink to="/reservations">Rezervasyonlar</NavLink>}
+          {user?.role === 'admin' && <NavLink to="/tables">Masa Yönetimi</NavLink>}
+        </nav>
+
+        <div className="nav-auth">
           {user ? (
             <>
-              <Link to="/reservations">Rezervasyonlar</Link>
-              <Link to="/reservations/new">Yeni Rezervasyon</Link>
               <span className="user-badge">
-                {user.role === 'admin' && 'Yönetici'}
+                {user.role === 'admin' ? 'Yönetici' : (user.name || user.full_name || user.email)}
               </span>
-              <button type="button" className="btn btn-secondary btn-sm" onClick={handleLogout}>
-                Çıkış Yap
+              
+              <button type="button" onClick={handleLogout} className="nav-btn-outline">
+                Çıkış
               </button>
             </>
           ) : (
             <>
-              <Link to="/login">Giriş Yap</Link>
-              <Link to="/register">Kayıt Ol</Link>
+              <Link to="/login" className="nav-login-link">Giriş Yap</Link>
+              <Link to="/register" className="nav-btn-gold">Kayıt Ol</Link>
             </>
           )}
         </div>
-      </nav>
+      </div>
     </header>
   );
 }

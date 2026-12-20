@@ -9,6 +9,7 @@ import TablesPage from './pages/TablesPage';
 import ReservationsPage from './pages/ReservationsPage';
 import ReservationDetailPage from './pages/ReservationDetailPage';
 import ReservationFormPage from './pages/ReservationFormPage';
+import HomePage from './pages/HomePage';
 
 export default function App() {
   return (
@@ -18,7 +19,7 @@ export default function App() {
           <Navbar />
           <main className="main-content">
             <Routes>
-              <Route path="/" element={<Navigate to="/reservations" replace />} />
+              <Route path="/" element={<HomePage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
               <Route

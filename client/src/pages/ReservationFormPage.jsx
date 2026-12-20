@@ -154,6 +154,19 @@ export default function ReservationFormPage() {
                 .map((n) => tables.find((t) => String(t.table_number) === String(n)))
                 .filter(Boolean);
 
+            const PLANNED_NUMBERS = new Set([
+              '1', '2', '3', '4', '5', '6', '7', '8', '9', '10',
+              '11', '12', '13', '14', '15', '16', '17', '18', '19', '20',
+              '21', '22', '23', '24', '25', '26', '27', '28'
+            ]);
+
+            const extraInZone = (location) =>
+              tables
+                .filter((t) => t.location === location && !PLANNED_NUMBERS.has(String(t.table_number)))
+                .sort((a, b) => Number(a.table_number) - Number(b.table_number));
+
+            const indoorExtras = extraInZone('İç Mekan');
+
             const renderChairs = (capacity, isVertical) => {
               const perSide = capacity <= 2 ? 1 : Math.min(Math.floor(capacity / 2), 5);
               const dots = Array.from({ length: perSide }, (_, idx) => <i key={idx} />);
@@ -222,7 +235,7 @@ export default function ReservationFormPage() {
                 <div className="plan-zone zone-window">
                   <span className="zone-tag">Pencere Kenarı</span>
                   <div className="zone-window-row">
-                    {byNumbers(['7', '3', '24', '4', '8']).map((t) => renderTable(t))}
+                    {byNumbers(['7', '3', '24', '4', '8']).concat(extraInZone('Pencere Kenarı')).map((t) => renderTable(t))}
                   </div>
                 </div>
 
@@ -253,6 +266,12 @@ export default function ReservationFormPage() {
                     </div>
                   </div>
 
+                  {indoorExtras.length > 0 && (
+                    <div className="indoor-extra">
+                      {indoorExtras.map((t) => renderTable(t))}
+                    </div>
+                  )}
+
                   <div className="plan-entrance">GİRİŞ</div>
                   <div className="plan-door door-left" title="Mutfak Geçişi" />
                   <div className="plan-door door-right" title="Teras Geçişi" />
@@ -261,7 +280,7 @@ export default function ReservationFormPage() {
                 <div className="plan-zone zone-terrace">
                   <span className="zone-tag">Teras</span>
                   <div className="zone-terrace-col">
-                    {byNumbers(['9', '10', '15', '16', '19']).map((t) => renderTable(t))}
+                    {byNumbers(['9', '10', '15', '16', '19']).concat(extraInZone('Teras')).map((t) => renderTable(t))}
                   </div>
                 </div>
 
@@ -272,10 +291,25 @@ export default function ReservationFormPage() {
                       {gardenLeft && renderTable(gardenLeft, 'table-vertical')}
                       {gardenLeftSecond && renderTable(gardenLeftSecond, 'table-vertical-md')}
                     </div>
+
+                    <div className="garden-walkway" aria-hidden="true">
+                      <div className="plant-col">
+                        <span className="plant-2" />
+                        <span className="plant-2" />
+                        <span className="plant-1" />
+                      </div>
+                      <div className="plant-col">
+                        <span className="plant-2" />
+                        <span className="plant-2" />
+                        <span className="plant-1" />
+                      </div>
+                    </div>
+
                     <div className="garden-right">
-                      {byNumbers(['11', '17', '12', '27']).map((t) => renderTable(t))}
+                      {byNumbers(['11', '17', '12', '27']).concat(extraInZone('Bahçe')).map((t) => renderTable(t))}
                     </div>
                   </div>
+
                 </div>
               </div>
             );
