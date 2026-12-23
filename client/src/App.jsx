@@ -10,6 +10,7 @@ import ReservationsPage from './pages/ReservationsPage';
 import ReservationDetailPage from './pages/ReservationDetailPage';
 import ReservationFormPage from './pages/ReservationFormPage';
 import HomePage from './pages/HomePage';
+import ChefSuggestionPage from './pages/ChefSuggestionPage';
 
 export default function App() {
   return (
@@ -55,13 +56,15 @@ export default function App() {
                 }
               />
               <Route path="/menu" element={<MenuPage />} />
+              <Route path="/sefin-onerisi" element={<ChefSuggestionPage />} />
               <Route path="/tables" element={<TablesPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
           <footer className="site-footer">
-            Restoran Masa Rezervasyon Sistemi
+            Hayat Lokantası · Tüm Hakları Saklıdır
           </footer>
+
         </div>
       </AuthProvider>
     </BrowserRouter>
