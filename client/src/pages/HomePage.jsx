@@ -22,28 +22,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-highlights">
-        <article className="highlight-card">
-          <h3>Özenli Mutfak</h3>
-          <p>
-            Günlük taze malzemelerle hazırlanan seçkin tabaklar, geleneksel tariflerle modern sunumu buluşturur.
-          </p>
-        </article>
+      <div className="home-highlights-band">
+        <section className="home-highlights">
+          <article className="highlight-card">
+            <h3>Özenli Mutfak</h3>
+            <p>
+              Günlük taze malzemelerle hazırlanan seçkin tabaklar, geleneksel tariflerle modern sunumu buluşturur.
+            </p>
+          </article>
 
-        <article className="highlight-card">
-          <h3>Krokiden Masa Seçimi</h3>
-          <p>
-            Pencere kenarı, iç mekan, teras veya bahçe alanlarından dilediğiniz masayı canlı kroki üzerinden seçin.
-          </p>
-        </article>
+          <article className="highlight-card">
+            <h3>Krokiden Masa Seçimi</h3>
+            <p>
+              Pencere kenarı, iç mekan, teras veya bahçe alanlarından dilediğiniz masayı canlı kroki üzerinden seçin.
+            </p>
+          </article>
 
-        <article className="highlight-card">
-          <h3>Şefin Tavsiyesi</h3>
-          <p>
-            Kararsız kaldığınız akşamlarda şefimizin menüden sizin için derlediği uyumlu lezzet kombinasyonlarını keşfedin.
-          </p>
-        </article>
-      </section>
+          <article className="highlight-card">
+            <h3>Şefin Tavsiyesi</h3>
+            <p>
+              Kararsız kaldığınız akşamlarda şefimizin menüden sizin için derlediği uyumlu lezzet kombinasyonlarını keşfedin.
+            </p>
+          </article>
+        </section>
+      </div>
+
     </div>
   );
 }

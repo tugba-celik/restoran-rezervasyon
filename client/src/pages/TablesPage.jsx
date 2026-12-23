@@ -98,7 +98,7 @@ export default function TablesPage() {
         <p>Masalar yükleniyor...</p>
       ) : (
         <div className="grid-cards">
-          {tables.map((t) => (
+          {[...tables].sort((a, b) => Number(a.table_number) - Number(b.table_number)).map((t) => (
             <article key={t.id} className="card">
               <h3>Masa {t.table_number}</h3>
               <p>Kapasite: {t.capacity} kişilik</p>

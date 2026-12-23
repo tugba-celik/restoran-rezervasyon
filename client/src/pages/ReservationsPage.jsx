@@ -138,7 +138,7 @@ export default function ReservationsPage() {
             <tbody>
               {items.map((r) => (
                 <tr key={r.id}>
-                  <td>{r.reservation_date}</td>
+                  <td>{r.reservation_date?.split('-').reverse().join('.')}</td>
                   <td>{r.time_slot}</td>
                   <td>{r.Table ? `${r.Table.table_number} (${r.Table.location})` : '-'}</td>
                   {user?.role === 'admin' && <td>{r.User?.name || '-'}</td>}
