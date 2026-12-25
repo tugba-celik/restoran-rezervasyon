@@ -7,7 +7,6 @@ async function seedDatabase() {
     await sequelize.authenticate();
     await sequelize.sync();
 
-    // 1. Ornek Admin ve Musteri hesaplari
     const adminPassword = await bcrypt.hash('admin123', 10);
     const customerPassword = await bcrypt.hash('musteri123', 10);
 
@@ -29,7 +28,6 @@ async function seedDatabase() {
       }
     });
 
-    // 2. Ornek Masalar
     const sampleTables = [
       { table_number: '1', capacity: 2, location: 'İç Mekan' },
       { table_number: '2', capacity: 2, location: 'İç Mekan' },

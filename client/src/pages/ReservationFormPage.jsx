@@ -348,7 +348,7 @@ export default function ReservationFormPage() {
             <textarea
               id="notes"
               rows="4"
-              placeholder="Pencere kenarı, doğum günü vb."
+              placeholder="Doğum günü, çocuk sandalyesi, alerji vb."
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
             />
